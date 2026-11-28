@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Fehm-e-Quran 1 – Practice Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef6f3;--c:#fff;--t:#1d2a26;--b:#d5ddd9;--ok:#1a7f4b;--okb:#dcf3e3;--no:#b3261e;--nob:#fde4e2;--a:#0f6b52;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121816;--c:#1b2420;--t:#e8efec;--b:#2d3b35;--ok:#5fd68f;--okb:#1d3a29;--no:#ff8a80;--nob:#3d201e;--a:#4cc9a0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:17px/2.2 "Noto Nastaliq Urdu","Noto Naskh Arabic","Jameel Noori Nastaleeq",serif}
+main{max-width:640px;margin:auto;padding:12px}h1{font-size:1.1rem;margin:.2rem 0;line-height:2}
+#bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:4px 0;font-weight:700;z-index:5;display:flex;justify-content:space-between;align-items:center}
+button.r{font:inherit;font-size:.85rem;padding:2px 12px;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:8px}
+.q{padding:6px 4px 14px;margin-bottom:6px;border-bottom:1px solid var(--b)}.q p{margin:4px 0;font-weight:700}
+.pill{display:none;font:600 .85rem/1.6 system-ui,sans-serif;direction:ltr;padding:3px 14px;border-radius:20px;margin-bottom:4px;width:max-content}
+.q.ok .pill{display:block;background:var(--okb);color:var(--ok)}.q.bad .pill{display:block;background:var(--nob);color:var(--no)}
+.o{display:block;width:100%;text-align:right;margin:5px 0;padding:4px 12px;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:10px;font:inherit;line-height:2.1}
+.o.ok{border-color:var(--ok);background:var(--okb)}.o.no{border-color:var(--no);background:var(--nob)}.o.ok::after{content:" ✓";color:var(--ok)}
+#end{display:none;text-align:center;font-weight:700;padding:14px}
+</style></head><body><main><h1>فہمِ قرآن 1 – مشق کوئز (امتحان کے انداز میں)</h1>
+<div id="bar"><span id="sc">0 / 47</span><button class="r" onclick="go()">دوبارہ شروع کریں</button></div>
+<div id="qs"></div><div id="end"></div></main>
+<script>
+// pehla option sahi hai; load par options shuffle hote hain
+const D=`"الْخَالِق" کا مطلب کیا ہے؟|پیدا کرنے والا|رزق دینے والا|جاننے والا|سننے والا
+"الْغَافِل" کسے کہتے ہیں؟|لاپرواہ / بے خبر|ہوشیار|بیدار|متوجہ
+"الْفَاجِر" کسے کہا جاتا ہے؟|بدکار / فاسق|نیک|سچا|امین
+"الضَّرْب" کا معنی کیا ہے؟|مارنا|پڑھنا|لکھنا|دیکھنا
+"الْعِبْرَة" کا مطلب کیا ہے؟|نصیحت / سبق|دھوکا|خوشی|مال
+"السَّرِيع" کا معنی کیا ہے؟|تیز|آہستہ|بھاری|ہلکا
+"کِتَاب" کی جمع کیا ہے؟|کُتُب|کَاتِب|مَکْتُوب|کِتَابَات
+آیات میں "وَالصُّلْحُ خَيْرٌ" میں "خَيْرٌ" کا مطلب ہے؟|بہتر|برائی|اچھا|خیرات
+"نُور" کی جمع کیا ہے؟|انوار|نورات|نورین|نور (کچھ سیاق میں)
+"الْأَمَانَات" کس چیز کی جمع ہے؟|امانت|امن|ایمان|امان
+قرآن میں "وَإِنَّهُ لَقَسَمٌ لَّوْ تَعْلَمُونَ عَظِيمٌ" میں "قَسَم" سے مراد؟|قسم|بات|وعدہ|نشان
+"عَلَيْهِ" کے معنی کیا ہیں؟|اس پر|اس کے لیے|اس میں|اس سے
+"عَذَابٌ أَلِيمٌ" میں "أَلِيم" کا مطلب؟|دردناک|بڑا|چھوٹا|ہلکا
+"رَبِّ الْعَالَمِينَ" کا ترجمہ؟|تمام جہانوں کا رب|زمین کا مالک|آسمان کا خالق|انسانوں کا پالنے والا
+"الرَّحْمٰنِ الرَّحِيمِ" میں فرق کیا ہے؟|رحمن عام، رحیم خاص|کوئی فرق نہیں|رحیم بڑا ہے|رحمن صرف مسلمانوں کے لیے
+"مَالِكِ يَوْمِ الدِّينِ" کا ترجمہ ہے؟|جزا کے دن کا مالک|دین کا مالک|روزی کا دینے والا|انصاف کرنے والا
+"اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ" میں "الصِّرَاط" کا مطلب؟|راستہ|پل|دروازہ|منزل
+"الضَّالِّينَ" سے مراد کون ہیں؟|گمراہ|راہ یافتہ|نیک|صالح
+قرآن میں سب سے زیادہ کون سا حرف جار آتا ہے؟|مِنْ|إِلَى|عَنْ|عَلَى
+"أَدْنَى" کا درست مطلب کیا ہے؟|قریب / کمتر|دور|بلند|زیادہ
+"أَضْعَفُ" کا درست مطلب کیا ہے؟|سب سے زیادہ کمزور|کمزور|طاقتور|سب سے زیادہ طاقتور
+"أَرْحَمُ" کا درست مطلب کیا ہے؟|سب سے زیادہ رحم کرنے والا|رحم کرنے والا|ظالم|سب سے ظالم
+"وَمَا الْحَيَاةُ الدُّنْيَا إِلَّا مَتَاعٌ" کا درست ترجمہ کیا ہے؟|اور دنیا کی زندگی صرف سامان ہے|اور دنیا کی زندگی بہت لمبی ہے|اور دنیا کی زندگی سامان نہیں ہے|کیا دنیا کی زندگی سامان ہے؟
+"وَمَا عَلَى الرَّسُولِ إِلَّا الْبَلَاغُ الْمُبِينُ" کا درست ترجمہ کیا ہے؟|اور رسول پر صرف واضح پہنچانا ہے|اور رسول پر کچھ نہیں ہے|کیا رسول پر پہنچانا ہے؟|رسول پہنچانے والا کیسے ہے؟
+"إِلَّا" کے بعد آنے والے لفظ کا ترجمہ کرتے وقت کیا خیال رکھنا چاہیے؟|کہ اس کا مطلب "سوائے" کے ساتھ جڑا ہو|کہ اس کا مطلب "نہیں" ہو|کہ اس کا مطلب "کیا" ہو|کہ اس کا مطلب "اور" ہو
+"إِلَّا" کا استعمال عام طور پر کس قاعدے کے تحت ہوتا ہے؟|استثناء (Exception)|تاکید|قسم|ندا
+"فَإِنَّ الْإِنسَانَ كَفُورٌ" کا درست ترجمہ کیا ہے؟|پس بیشک انسان ناشکرا ہے|پس بیشک انسان ناشکرا نہیں ہے|کیا انسان ناشکرا ہے؟|انسان ناشکرا کیسے ہے؟
+"فَإِنَّ اللّٰهَ غَنِيٌّ" کا درست ترجمہ کیا ہے؟|پس بیشک اللہ بے نیاز ہے|پس بیشک اللہ بے نیاز نہیں ہے|کیا اللہ بے نیاز ہے؟|اللہ بے نیاز کیسے ہے؟
+"فَإِنَّ اللّٰهَ غَفُورٌ رَّحِيمٌ" کا درست ترجمہ کیا ہے؟|پس بیشک اللہ معاف کرنے والا، رحم کرنے والا ہے|پس اللہ بخشنے والا نہیں ہے|کیا اللہ رحم کرنے والا ہے؟|اللہ کے سوا کوئی بخشنے والا نہیں
+"الْغَفُور" کا مطلب کیا ہے؟|بہت بخشنے والا|بہت سننے والا|بہت جاننے والا|بہت دیکھنے والا
+"الْعَلِيم" کا مطلب کیا ہے؟|بہت علم والا|بہت حکمت والا|بہت طاقتور|بہت رحم والا
+"أَكْبَرُ" کا درست مطلب کیا ہے؟|سب سے بڑا / زیادہ بڑا|بڑا|چھوٹا|سب سے چھوٹا
+"أَظْلَمُ" کا درست مطلب کیا ہے؟|سب سے زیادہ ظالم|ظالم|انصاف کرنے والا|سب سے زیادہ انصاف والا
+"الصَّلَوَات" کس چیز کی جمع ہے؟|صلاۃ (نماز)|صلح|صالح|صلاح
+"أَقْلَام" کا واحد کیا ہے؟|قَلَم|قَلْب|کَلَام|کِتَاب
+"قُلُوب" کا واحد کیا ہے؟|قَلْب (دل)|قَوْل|قَال|قَلَم
+"مَسَاجِد" کا واحد کیا ہے؟|مَسْجِد|مَسْجُود|سَاجِد|سَجْدَة
+"إِنَّ" کا مطلب کیا ہے؟|بیشک|سوائے|اور|کے لیے
+"لَا رَيْبَ فِيهِ" کا ترجمہ کیا ہے؟|اس میں کوئی شک نہیں|اس میں تھوڑا شک ہے|کیا اس میں شک ہے؟|اس میں شک کرو
+"كَانَ اللّٰهُ غَفُورًا" کا ترجمہ کیا ہے؟|اللہ ہمیشہ سے بہت بخشنے والا ہے|اللہ بخشنے والا نہیں تھا|کیا اللہ بخشنے والا ہے؟|اللہ بخشے گا
+"يَا أَيُّهَا النَّاسُ" کا ترجمہ کیا ہے؟|اے لوگو!|لوگ آ گئے|کیا لوگ ہیں؟|لوگوں کے لیے
+"فِي الْأَرْضِ" کا ترجمہ کیا ہے؟|زمین میں|زمین پر|زمین سے|زمین کی طرف
+"إِلَى اللّٰهِ" کا ترجمہ کیا ہے؟|اللہ کی طرف|اللہ پر|اللہ سے|اللہ کے لیے
+"لِلّٰهِ" کا ترجمہ کیا ہے؟|اللہ کے لیے|اللہ میں|اللہ سے|اللہ پر
+"لَا إِلٰهَ إِلَّا اللّٰهُ" کا ترجمہ کیا ہے؟|اللہ کے سوا کوئی معبود نہیں|کوئی معبود نہیں|اللہ معبود نہیں|اللہ ہی کوئی ہے؟
+"ذٰلِكَ" کا مطلب کیا ہے؟|وہ (مذکر، دور)|یہ (مذکر، قریب)|وہ (مؤنث، دور)|یہ (مؤنث، قریب)
+"هٰذِهِ" کا مطلب کیا ہے؟|یہ (مؤنث، قریب)|یہ (مذکر، قریب)|وہ (مذکر، دور)|وہ (مؤنث، دور)`.split('\n').map(l=>l.split('|'));
+const L=['a','b','c','d'];let sc=0;
+function go(){sc=0;document.getElementById('sc').textContent='0 / '+D.length;document.getElementById('end').style.display='none';
+document.getElementById('qs').innerHTML=D.map((r,i)=>{const o=r.slice(1).map((t,k)=>[t,k==0]).sort(()=>Math.random()-.5);
+return '<div class="q" id="q'+i+'"><div class="pill"></div><p>'+(i+1)+'. '+r[0]+'</p>'+o.map((x,j)=>'<button class="o" data-r="'+(x[1]?1:0)+'">'+L[j]+') '+x[0]+'</button>').join('')+'</div>'}).join('');window.scrollTo(0,0)}
+document.getElementById('qs').onclick=e=>{const b=e.target.closest('.o');if(!b)return;const q=b.parentElement;if(q.dataset.d)return;q.dataset.d=1;
+const good=b.dataset.r=='1';q.querySelector('[data-r="1"]').classList.add('ok');if(good)sc++;else b.classList.add('no');
+q.classList.add(good?'ok':'bad');q.querySelector('.pill').textContent=good?'✓ Correct  1/1 Points':'✗ Incorrect  0/1 Points';
+document.getElementById('sc').textContent=sc+' / '+D.length;
+if(document.querySelectorAll('.q[data-d]').length==D.length){const n=document.getElementById('end');n.textContent='آپ کا اسکور: '+sc+' / '+D.length;n.style.display='block'}};
+go();
+</script></body></html>
